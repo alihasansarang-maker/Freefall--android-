@@ -360,8 +360,7 @@ class FreefallBrain {
     private fun stripCodeFence(input: String): String {
         val trimmed = input.trim()
         if (!trimmed.startsWith("```")) return trimmed
-        val firstNewline = trimmed.indexOf('
-')
+        val firstNewline = trimmed.indexOf('\n')
         val lastFence = trimmed.lastIndexOf("```")
         return if (firstNewline != -1 && lastFence > firstNewline) {
             trimmed.substring(firstNewline + 1, lastFence).trim()

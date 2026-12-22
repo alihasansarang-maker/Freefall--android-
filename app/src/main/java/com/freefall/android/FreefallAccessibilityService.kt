@@ -87,8 +87,7 @@ class FreefallAccessibilityService : AccessibilityService() {
         walk(root)
         lastNodes = collected
 
-        val textSummary = collected.joinToString("
-") { n ->
+        val textSummary = collected.joinToString("\n") { n ->
             val flags = buildList {
                 if (n.clickable) add("tap")
                 if (n.editable) add("edit")
