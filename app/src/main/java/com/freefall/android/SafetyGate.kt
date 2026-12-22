@@ -66,8 +66,8 @@ object SafetyGate {
     private fun describe(action: AgentAction, nodeLabel: String?): String {
         val target = nodeLabel?.takeIf { it.isNotBlank() } ?: action.targetLabel ?: "screen control"
         return when (action.type) {
-            "tap" -> "Tap "$target""
-            "type" -> "Type text into "$target""
+            "tap" -> "Tap \"$target\""
+            "type" -> "Type text into \"$target\""
             else -> "${action.type} ($target)"
         }
     }

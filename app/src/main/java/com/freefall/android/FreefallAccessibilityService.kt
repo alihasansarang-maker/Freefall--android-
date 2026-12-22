@@ -92,7 +92,7 @@ class FreefallAccessibilityService : AccessibilityService() {
                 if (n.clickable) add("tap")
                 if (n.editable) add("edit")
             }.joinToString(",")
-            "[${n.index}] "${n.label}" (${n.className}${if (flags.isNotEmpty()) ":$flags" else ""}) @(${n.bounds.centerX()},${n.bounds.centerY()})"
+            "[${n.index}] \"${n.label}\" (${n.className}${if (flags.isNotEmpty()) ":$flags" else ""}) @(${n.bounds.centerX()},${n.bounds.centerY()})"
         }
         return Pair(textSummary, collected)
     }
